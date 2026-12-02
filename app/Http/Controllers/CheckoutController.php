@@ -13,6 +13,7 @@ use App\Services\Midtrans;
 use App\Services\RajaOngkir;
 use App\Models\Kecamatan;
 use Illuminate\Support\Arr;
+use App\Services\Notifikasi;
 
 class CheckoutController extends Controller
 {
@@ -117,6 +118,7 @@ class CheckoutController extends Controller
             'layanan_kurir'  => $layanan['layanan'],
             'estimasi_kirim' => $layanan['estimasi'],
             'berat_total'    => $berat,
+            'kabari_whatsapp' => $request->boolean('kabari_whatsapp'),
         ]);
 
         // ---------- 2. Simpan sebagai satu kesatuan ----------
@@ -183,6 +185,8 @@ class CheckoutController extends Controller
 
         // ---------- 4. Tandai agar pemesan boleh melihat pesanannya ----------
         session(['pesanan_terakhir' => $pesanan->kode_pesanan]);
+
+        Notifikasi::pesananDibuat($pesanan);
 
         // ---------- 5. Minta halaman pembayaran ----------
         try {

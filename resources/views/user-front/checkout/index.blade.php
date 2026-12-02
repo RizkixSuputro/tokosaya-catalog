@@ -62,6 +62,16 @@
                         </div>
 
                         <div class="mb-4">
+                            <label class="flex items-center cursor-pointer">
+                                <input type="checkbox" name="kabari_whatsapp" value="1" class="mr-2"
+                                    @checked(old('kabari_whatsapp'))>
+                                <span>{{ __('web.kabari_whatsapp') }}</span>
+                            </label>
+                            <p class="text-sm text-gray-txt mt-1 mb-0">{{ __('web.kabari_whatsapp_ket') }}</p>
+                        </div>
+
+
+                        <div class="mb-4">
                             <label class="block font-medium mb-2">{{ __('web.alamat_lengkap') }}</label>
                             <textarea name="alamat" rows="3" placeholder="Nama jalan, nomor rumah, RT/RW"
                                 class="w-full p-2 border rounded @error('alamat') border-primary @else border-gray-300 @enderror">{{ old('alamat') }}</textarea>

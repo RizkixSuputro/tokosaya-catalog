@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\DB;
 use App\Models\Pesanan;
 use Illuminate\Http\Request;
+use App\Services\Notifikasi;
 
 class PesananController extends Controller
 {
@@ -28,9 +29,13 @@ class PesananController extends Controller
 
     public function ubahStatus(Request $request, Pesanan $pesanan)
     {
+        $statusLama = $pesanan->status;
+
         $data = $request->validate([
             'status' => ['required', 'in:baru,diproses,dikirim,selesai,batal'],
         ]);
+
+
 
         // Aturan 1: pesanan yang sudah batal tidak dihidupkan lagi —
         // stoknya sudah dilepas dan bisa sudah dibeli orang lain
@@ -70,6 +75,10 @@ class PesananController extends Controller
 
             $pesanan->save();
         });
+
+        if ($statusLama !== 'dikirim' && $data['status'] === 'dikirim') {
+            Notifikasi::pesananDikirim($pesanan->fresh());
+        }
 
         return back()->with('sukses', 'Status pesanan berhasil diperbarui.');
     }
