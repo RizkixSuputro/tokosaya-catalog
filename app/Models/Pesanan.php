@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+
 use Illuminate\Database\Eloquent\Model;
 
 class Pesanan extends Model
@@ -34,6 +35,7 @@ class Pesanan extends Model
         'layanan_kurir',
         'estimasi_kirim',
         'berat_total',
+        'kabari_whatsapp',
     ];
 
     // Model Pesanan dari Pertemuan 7 belum punya $casts — tambahkan
@@ -41,6 +43,7 @@ class Pesanan extends Model
         'batas_bayar'       => 'datetime',
         'dibayar_pada'      => 'datetime',
         'stok_dikembalikan' => 'boolean',
+        'kabari_whatsapp'   => 'boolean',
     ];
 
     /** Riwayat notifikasi pembayaran pesanan ini */
@@ -119,5 +122,10 @@ class Pesanan extends Model
         }
 
         $this->stok_dikembalikan = true;
+    }
+
+    public function pesanWhatsapp()
+    {
+        return $this->hasMany(PesanWhatsapp::class);
     }
 }
