@@ -14,6 +14,11 @@ use App\Http\Controllers\BackOffice\PesananController;
 use App\Http\Controllers\OngkirController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\BackOffice\PesanWhatsappController;
+use App\Mail\PembayaranLunas;
+use App\Mail\PesananDiterima;
+use App\Models\Pesanan;
+use App\Http\Controllers\BackOffice\PesanEmailController;
+
 
 
 
@@ -93,6 +98,19 @@ Route::prefix('back-office')->name('back_office.')->group(function () {
         Route::post('/whatsapp/uji', [PesanWhatsappController::class, 'kirimUji'])
             ->middleware('throttle:5,1')
             ->name('whatsapp.uji');
+
+        Route::get('/email/pratinjau/{jenis}/{pesanan}', function (string $jenis, Pesanan $pesanan) {
+            return match ($jenis) {
+                'diterima' => new PesananDiterima($pesanan),
+                'lunas'    => new PembayaranLunas($pesanan),
+                default    => abort(404),
+            };
+        })->name('email.pratinjau');
+
+        Route::get('/email', [PesanEmailController::class, 'index'])->name('email.index');
+        Route::post('/email/{email}/kirim-ulang', [PesanEmailController::class, 'kirimUlang'])
+            ->middleware('throttle:10,1')
+            ->name('email.kirim_ulang');
     });
 
     // semua function yang ada di ProdukController akan muncul didalam kode route
