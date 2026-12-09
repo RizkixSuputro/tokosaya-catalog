@@ -5,6 +5,8 @@ namespace App\Providers;
 use Illuminate\Support\ServiceProvider;
 use App\Services\Keranjang;
 use Illuminate\Support\Facades\View;
+use Illuminate\Support\Facades\Mail;
+
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -25,5 +27,11 @@ class AppServiceProvider extends ServiceProvider
         View::composer('user-front.partials.navbar', function ($view) {
             $view->with('jumlahKeranjang', Keranjang::totalItem());
         });
+
+
+        // Pertemuan 13: saat uji coba, semua email dikirim ke satu alamat
+        if ($alamat = config('mail.alihkan_ke')) {
+            Mail::alwaysTo($alamat);
+        }
     }
 }
