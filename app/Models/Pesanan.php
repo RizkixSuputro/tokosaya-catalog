@@ -4,6 +4,8 @@ namespace App\Models;
 
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Builder;
+
 
 class Pesanan extends Model
 {
@@ -132,5 +134,13 @@ class Pesanan extends Model
     public function pesanEmail()
     {
         return $this->hasMany(PesanEmail::class);
+    }
+
+
+    /** Sudah lunas, belum dikirim, dan tidak dibatalkan */
+    public function scopePerluDikirim(Builder $query): Builder
+    {
+        return $query->where('status_bayar', 'lunas')
+            ->whereNotIn('status', ['dikirim', 'selesai', 'batal']);
     }
 }
