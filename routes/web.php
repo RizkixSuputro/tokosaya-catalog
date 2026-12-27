@@ -19,6 +19,8 @@ use App\Mail\PesananDiterima;
 use App\Models\Pesanan;
 use App\Http\Controllers\BackOffice\PesanEmailController;
 use App\Http\Controllers\BackOffice\AgendaController;
+use App\Http\Controllers\KontakController;
+use App\Http\Controllers\BackOffice\PengaturanTokoController;
 
 
 
@@ -29,9 +31,7 @@ Route::get('/produk', [ProdukController::class, 'index'])->name('daftar-produk')
 // Cari produk berdasarkan slug
 Route::get('/produk/{produk:slug}', [ProdukController::class, 'show'])->name('produk.show');
 
-Route::get('/kontak', function () {
-    return view('user-front.kontak');
-})->name('kontak');
+Route::get('/kontak', [KontakController::class, 'index'])->name('kontak');
 
 Route::get('/bahasa/{kode}', [BahasaController::class, 'ganti'])->name('bahasa.ganti');
 
@@ -120,6 +120,10 @@ Route::prefix('back-office')->name('back_office.')->group(function () {
             Route::patch('/{agenda}/geser', 'geser')->name('geser');
             Route::delete('/{agenda}', 'destroy')->name('destroy');
         });
+
+
+        Route::get('/pengaturan-toko', [PengaturanTokoController::class, 'edit'])->name('pengaturan_toko.edit');
+        Route::put('/pengaturan-toko', [PengaturanTokoController::class, 'update'])->name('pengaturan_toko.update');
     });
 
     // semua function yang ada di ProdukController akan muncul didalam kode route

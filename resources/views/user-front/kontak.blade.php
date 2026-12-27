@@ -1,136 +1,53 @@
 @extends('user-front.layouts.app')
 
-@section('judul', 'Kontak Saya')
-
 @section('content')
-    <section class="bg-gray-50 py-12 sm:py-16 lg:py-20">
-        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+<section class="container mx-auto px-4 py-10">
+    <h1 class="text-3xl font-bold mb-6">Kontak Kami</h1>
 
-            <!-- Header -->
-            <div class="relative mx-auto mb-12 w-fit sm:mb-16">
-                <h2 class="text-3xl font-bold text-gray-900 md:text-4xl">
-                    Contact Us
-                </h2>
+    <div class="kontak-grid">
+        <div>
+            <div class="bg-white rounded-lg shadow p-6">
+                <h2 class="text-xl font-semibold mb-3">{{ $toko->nama_toko }}</h2>
+                <p class="mb-2">{{ $toko->alamat }}</p>
+                @if ($toko->telepon) <p class="mb-2">Telepon: {{ $toko->telepon }}</p> @endif
+                @if ($toko->email) <p class="mb-4">Email: {{ $toko->email }}</p> @endif
 
-                <span
-                    class="absolute left-0 top-full mt-2 h-1 w-full rounded-full bg-gradient-to-r from-primary/40 to-primary/5">
-                </span>
-            </div>
-
-            <!-- Main Content -->
-            <div class="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
-
-                <!-- Image Section -->
-                <div class="flex justify-center mb-5">
-                    <img src="{{ asset('assets/user_front/images/hero/hero2.png') }}" alt="Contact illustration"
-                        class="h-auto w-full max-w-lg object-contain" />
-                </div>
-
-                <!-- Contact Info Section -->
-                <div>
-                    <h3 class="mb-5 text-2xl font-semibold text-gray-900 sm:text-3xl">
-                        Senang Bisa Membantu Anda!
-                    </h3>
-
-                    <p class="mb-10 text-base leading-7 text-gray-600 sm:text-lg">
-                        Punya pertanyaan mengenai produk PORTER FOOTWEAR? Jangan ragu untuk
-                        menghubungi kami. Tim kami siap membantu memberikan informasi
-                        mengenai produk dan layanan yang tersedia.
-                    </p>
-
-                    <!-- Contact Info Grid -->
-                    <div class="grid gap-5 sm:grid-cols-2">
-
-                        <!-- Office Hours -->
-                        <div class="rounded-xl bg-white p-6 shadow-sm ring-1 ring-gray-200">
-                            <div class="flex flex-col items-center text-center">
-
-                                <div
-                                    class="mb-4 flex h-12 w-12 items-center justify-center rounded-full border border-primary/20 text-primary">
-                                    <i class="fa-solid fa-clock text-xl"></i>
-                                </div>
-
-                                <h4 class="mb-3 text-lg font-semibold text-gray-900">
-                                    {{ __('web.jam_buka') }}
-                                </h4>
-
-                                <div class="text-sm leading-6 text-gray-600">
-                                    <p>Senin - Jumat</p>
-                                    <p>08:00 - 17:00 WITA</p>
-                                </div>
-
-                            </div>
-                        </div>
-
-                        <!-- Alamat -->
-                        <div class="rounded-xl bg-white p-6 shadow-sm ring-1 ring-gray-200">
-                            <div class="flex flex-col items-center text-center">
-
-                                <div
-                                    class="mb-4 flex h-12 w-12 items-center justify-center rounded-full border border-primary/20 text-primary">
-                                    <i class="fa-solid fa-location-dot text-xl"></i>
-                                </div>
-
-                                <h4 class="mb-3 text-lg font-semibold text-gray-900">
-                                    {{ __('web.alamat') }}
-                                </h4>
-
-                                <address class="text-sm leading-6 text-gray-600 not-italic">
-                                    Denpasar, Bali
-                                    <br>
-                                    Indonesia
-                                </address>
-
-                            </div>
-                        </div>
-
-                        <!-- Store -->
-                        <div class="rounded-xl bg-white p-6 shadow-sm ring-1 ring-gray-200">
-                            <div class="flex flex-col items-center text-center">
-
-                                <div
-                                    class="mb-4 flex h-12 w-12 items-center justify-center rounded-full border border-primary/20 text-primary">
-                                    <i class="fa-solid fa-store text-xl"></i>
-                                </div>
-
-                                <h4 class="mb-3 text-lg font-semibold text-gray-900">
-                                    PORTER FOOTWEAR
-                                </h4>
-
-                                <address class="text-sm leading-6 text-gray-600 not-italic">
-                                    PORTER FOOTWEAR
-                                    <br>
-                                    Toko Sepatu Idaman Anda
-                                </address>
-
-                            </div>
-                        </div>
-
-                        <!-- Get in Touch -->
-                        <div class="rounded-xl bg-white p-6 shadow-sm ring-1 ring-gray-200">
-                            <div class="flex flex-col items-center text-center">
-
-                                <div
-                                    class="mb-4 flex h-12 w-12 items-center justify-center rounded-full border border-primary/20 text-primary">
-                                    <i class="fa-solid fa-phone text-xl"></i>
-                                </div>
-
-                                <h4 class="mb-3 text-lg font-semibold text-gray-900">
-                                    {{ __('web.hubungi_kami') }}
-                                </h4>
-
-                                <div class="text-sm leading-6 text-gray-600">
-                                    <p>+62 XXX-XXXX-XXXX</p>
-                                    <p>+62 XXX-XXXX-XXXX</p>
-                                </div>
-
-                            </div>
-                        </div>
-
-                    </div>
-                </div>
-
+                <a href="{{ $toko->urlBukaPeta() }}" target="_blank" rel="noopener"
+                   class="tombol-peta tombol-utama">Buka di Google Maps</a>
+                <a href="{{ $toko->urlPetunjukArah() }}" target="_blank" rel="noopener"
+                   class="tombol-peta">Petunjuk Arah</a>
             </div>
         </div>
-    </section>
+
+        <div>
+            @if ($toko->urlSematan())
+                <div class="wadah-peta">
+                    <iframe src="{{ $toko->urlSematan() }}"
+                            title="Peta lokasi {{ $toko->nama_toko }}"
+                            loading="lazy" allowfullscreen
+                            referrerpolicy="strict-origin-when-cross-origin"></iframe>
+                </div>
+            @else
+                <div class="peta-cadangan">
+                    <p class="font-semibold mb-1">Peta belum tersedia</p>
+                    <p class="mb-0">Gunakan tombol <strong>Buka di Google Maps</strong> untuk melihat lokasi toko.</p>
+                </div>
+            @endif
+        </div>
+    </div>
+</section>
+
+<style>
+    .kontak-grid { display: grid; gap: 1.5rem; }
+    @media (min-width: 1024px) { .kontak-grid { grid-template-columns: 1fr 2fr; align-items: start; } }
+    .wadah-peta { position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: .5rem; overflow: hidden; box-shadow: 0 1px 4px rgba(0,0,0,.15); }
+    .wadah-peta iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    .peta-cadangan { border: 2px dashed #cbd5e1; border-radius: .5rem; padding: 2rem; text-align: center; color: #475569; background: #f8fafc; }
+    .tombol-peta { display: block; text-align: center; padding: .6rem 1rem; border-radius: .4rem; border: 1px solid #1F3864; color: #1F3864; margin-top: .5rem; font-weight: 600; }
+    .tombol-utama { background: #1F3864; color: #fff; }
+    @media (max-width: 640px) { .wadah-peta { aspect-ratio: 4 / 3; } }
+</style>
+
+<script src="https://maps.googleapis.com/maps/api/js?AIzaSyBsU7Va1tmd5aUxBZzxXLMN6tILR-UnOIc=KUNCI&loading=async&callback=siapkanPeta&language=id&region=ID
+"></script>
 @endsection
