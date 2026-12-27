@@ -18,6 +18,7 @@ use App\Mail\PembayaranLunas;
 use App\Mail\PesananDiterima;
 use App\Models\Pesanan;
 use App\Http\Controllers\BackOffice\PesanEmailController;
+use App\Http\Controllers\BackOffice\AgendaController;
 
 
 
@@ -111,6 +112,14 @@ Route::prefix('back-office')->name('back_office.')->group(function () {
         Route::post('/email/{email}/kirim-ulang', [PesanEmailController::class, 'kirimUlang'])
             ->middleware('throttle:10,1')
             ->name('email.kirim_ulang');
+
+        Route::controller(AgendaController::class)->prefix('agenda')->name('agenda.')->group(function () {
+            Route::get('/data', 'data')->name('data');
+            Route::post('/', 'store')->name('store');
+            Route::put('/{agenda}', 'update')->name('update');
+            Route::patch('/{agenda}/geser', 'geser')->name('geser');
+            Route::delete('/{agenda}', 'destroy')->name('destroy');
+        });
     });
 
     // semua function yang ada di ProdukController akan muncul didalam kode route
