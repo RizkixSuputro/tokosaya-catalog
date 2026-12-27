@@ -29,6 +29,11 @@ return [
     'urutkan_berdasar_terbaru' => 'Sort By Lastest ',
     'urutkan_berdasar_popularitas' => 'Sort By Popularity',
     'urutkan_berdasar_abjad' => 'Sort By A - Z',
+    // Product Categories
+    'kategori_casual' => 'Casual',
+    'kategori_sport' => 'Sport',
+    'kategori_outdoor' => 'Outdoor',
+    'kategori_formal' => 'Formal',
 
 
     // halaman detail produk

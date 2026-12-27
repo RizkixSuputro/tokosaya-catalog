@@ -27,6 +27,11 @@ return [
     'urutkan_berdasar_terbaru' => 'Urutkan Berdasarkan Terbaru',
     'urutkan_berdasar_popularitas' => 'Urutkan Berdasarkan Terpopuler',
     'urutkan_berdasar_abjad' => 'Urutkan Berdasarkan A - Z',
+    // Kategori Produk
+    'kategori_casual' => 'Kasual',
+    'kategori_sport' => 'Olahraga',
+    'kategori_outdoor' => 'Luar Ruangan',
+    'kategori_formal' => 'Formal',
 
 
     // halaman detail produk
